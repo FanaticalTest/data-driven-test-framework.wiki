@@ -1,21 +1,21 @@
 # DATA DRIVEN TEST FRAMEWORK
 ## INTRODUCTION
-This project is putting in place a test factory that will allow to drive test based on data input. The data will be on Gherkins format and the implementation should require less technical skills.
-For the first version we will focus on tests using Selenium. 
+This project is putting in place a test factory that will allow to drive test based on data input. The data will be on Gherkins format and the implementation should require less technical skills. But python knowledge is still required.
+For the first version we will focus on tests using Selenium. Then we could add Appium, RestAssured and other technology.
 
 ### GHERKINS
 For the sake of this architecture document here is an example of [Gherkins file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/demo.feature).
  
 ### PYTHON SCRIPTING
 This framework written in Java will be able to generate [Python file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/python_org_search.py) with Python instructions to run test. 
-Figure 2 : Example of Python file generation
+
 ## THE OBJECTS
 ### “FEATURE”
 This object is linked to the feature file. It contains:
 * Title (ie:“User login”)
 * Description (ie:” This is a description of the feature file”)
 * 0 to N Scenarios object
-* (!) Tags (“@id=100.1”, “@browser=firefox”) will be under Scenario object.
+* `(!)` Tags (“@id=100.1”, “@browser=firefox”) will be under Scenario object.
 
 ### “SCENARIO”
 This object is linked to the feature file. It contains:
@@ -30,8 +30,8 @@ This object is linked to the feature file. It contains:
 * Step screenshot url and it will be used in the test setup. This is a project constant. The names of the screenshots should have a unique but easy to link to a scenario run.
 * Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
 * Log generated for the scenario and it will be used in the test teardown.
-* (!) For the first version let’s ignore “Example” that will handle test data.
-* (!) For the first version let’s ignore custom tags.
+* `(!)`  For the first version let’s ignore “Example” that will handle test data.
+* `(!)`  For the first version let’s ignore custom tags.
 
 From scenario, we will generate a Python file that will contain the test scripting, based on Steps and Modules objects (see below).
 Each Python file will be a test class containing:
