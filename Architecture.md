@@ -5,9 +5,50 @@ For the first version we will focus on tests using Selenium. Then we could add A
 
 ### GHERKINS
 For the sake of this architecture document here is an example of [Gherkins file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/demo.feature).
+```
+Feature: User login
+
+   This is a description of the feature file
+
+   @id=100.1 @browser=firefox @custom-tag=tag   
+   Scenario: User is logging with a wrong password
+    Given the user is on the home page
+    When the user enters his username "username" and his password "wrong-password"
+    Then the user sees the the error message "Wrong username or password"
+```
  
 ### PYTHON SCRIPTING
 This framework written in Java will be able to generate [Python file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/python_org_search.py) with Python instructions to run test. 
+```
+import unittest
+from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
+
+class PythonOrgSearch(unittest.TestCase):
+
+    def setUp(self):
+        self.driver = webdriver.Remote(
+            command_executor='http://localhost:4444/wd/hub',
+            desired_capabilities={'browserName': 'firefox',
+                         'version': '3',
+                        'javascriptEnabled': True})
+
+    def test_search_in_python_org(self):
+        driver = self.driver
+        driver.get("http://www.python.org")
+        self.assertIn("Python", driver.title)
+        elem = driver.find_element_by_name("q")
+        elem.send_keys("pycon")
+        elem.send_keys(Keys.RETURN)
+        assert "No results found." not in driver.page_source
+
+
+    def tearDown(self):
+        self.driver.close()
+
+if __name__ == "__main__":
+    unittest.main()
+```
 
 ## THE OBJECTS
 ### “FEATURE”
