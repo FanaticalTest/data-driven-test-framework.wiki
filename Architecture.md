@@ -146,6 +146,11 @@ This object is linked to the feature file. It contains:
 * One of these keywords at the beginning of the phrase (Given, When, Then, And)
 * One string phrase.
 * O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “). In this example the quotes are also highlighted in yellow for the sake of the description.
+```
+    Given the user is on the home page
+    When the user enters his username "username" and his password "wrong-password"
+    Then the user sees the the error message "Wrong username or password"
+```
 
 ### “MODULE”
 Usually from a Gherkins file, each step needs an implementation of test actions. The QA usually writes the feature file, the developer implements the feature file by scripting the test on each step. This object will handle the step implementation of a test. A module represents actions scripted to achieve the step. In a step we could have 0 to N modules. 
