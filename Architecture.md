@@ -159,6 +159,11 @@ A module contains:
 * Module name
 * Module comment (comment about the implementation)
 * Python snippet
+```
+        elem = driver.find_element_by_name("q")
+        elem.send_keys("pycon")
+        elem.send_keys(Keys.RETURN)
+```
 
 ### “SNIPPET”
 It is a predefined Python snippet that allow to be used for Module. It has the same structure as Module.
