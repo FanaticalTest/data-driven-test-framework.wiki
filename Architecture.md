@@ -12,61 +12,63 @@ Figure 2 : Example of Python file generation
 ## THE OBJECTS
 ### “FEATURE”
 This object is linked to the feature file. It contains:
-•	Title (ie:“User login”)
-•	Description (ie:” This is a description of the feature file”)
-•	0 to N Scenarios object
-(!) Tags (“@id=100.1”, “@browser=firefox”) will be under Scenario object.
+* Title (ie:“User login”)
+* Description (ie:” This is a description of the feature file”)
+* 0 to N Scenarios object
+* (!) Tags (“@id=100.1”, “@browser=firefox”) will be under Scenario object.
 
 ### “SCENARIO”
 This object is linked to the feature file. It contains:
-•	Defined tags (ie: “@id=100.1”, “@browser=firefox”, “@webdriver-url=…”). 
-•	Title (ie:” User is logging with a wrong password”)
-•	0 to N Steps object (Given, When, Then, And)
-•	Take screenshot at each step (Boolean), default: false and it will be used in the test setup
-•	Take screenshot when it fails (Boolean), default: true and it will be used in the test teardown
-•	Remote webdriver url based on the tag “@webdriver-url” and it will be used in the test setup
-•	Browser name based on “@browser=” and it will be used in the test setup
-•	Test id based on “@id=” and it will be used in the test teardown
-•	Step screenshot url and it will be used in the test setup. This is a project constant. The names of the screenshots should have a unique but easy to link to a scenario run.
-•	Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
-•	Log generated for the scenario and it will be used in the test teardown.
-(!) For the first version let’s ignore “Example” that will handle test data.
-(!) For the first version let’s ignore custom tags.
+* Defined tags (ie: “@id=100.1”, “@browser=firefox”, “@webdriver-url=…”). 
+* Title (ie:” User is logging with a wrong password”)
+* 0 to N Steps object (Given, When, Then, And)
+* Take screenshot at each step (Boolean), default: false and it will be used in the test setup
+* Take screenshot when it fails (Boolean), default: true and it will be used in the test teardown
+* Remote webdriver url based on the tag “@webdriver-url” and it will be used in the test setup
+* Browser name based on “@browser=” and it will be used in the test setup
+* Test id based on “@id=” and it will be used in the test teardown
+* Step screenshot url and it will be used in the test setup. This is a project constant. The names of the screenshots should have a unique but easy to link to a scenario run.
+* Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
+* Log generated for the scenario and it will be used in the test teardown.
+* (!) For the first version let’s ignore “Example” that will handle test data.
+* (!) For the first version let’s ignore custom tags.
 From scenario, we will generate a Python file that will contain the test scripting, based on Steps and Modules objects (see below).
 Each Python file will be a test class containing:
-•	“setup” function will handle the actions before the test. => Specific object?
-•	“teardown” function will handle the action after the end of the test. In this section a report is sent back to the report service (ref to report object). => Specific object?
-•	“scenario” function will handle the modules for the test. (ie:” test_search_in_python_org” based on the figure above). It will always start with the instruction “driver = self.driver”
+* “setup” function will handle the actions before the test. => Specific object?
+* “teardown” function will handle the action after the end of the test. In this section a report is sent back to the report service (ref to report object). => Specific object?
+* “scenario” function will handle the modules for the test. (ie:” test_search_in_python_org” based on the figure above). It will always start with the instruction “driver = self.driver”
 Also, a “main” function required for the Python file.
 And a “dependencies” part required for the Python file. The list of dependencies are managed in a config file.
 
 ### “STEP”
 This object is linked to the feature file. It contains:
-•	One of these keywords at the beginning of the phrase (Given, When, Then, And)
-•	One string phrase.
-•	O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “). In this example the quotes are also highlighted in yellow for the sake of the description.
+* One of these keywords at the beginning of the phrase (Given, When, Then, And)
+* One string phrase.
+* O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “). In this example the quotes are also highlighted in yellow for the sake of the description.
 
 ### “MODULE”
 Usually from a Gherkins file, each step needs an implementation of test actions. The QA usually writes the feature file, the developer implements the feature file by scripting the test on each step. This object will handle the step implementation of a test. A module represents actions scripted to achieve the step. In a step we could have 0 to N modules. 
 A module contains:
-•	Module id
-•	Module name
-•	Module comment (comment about the implementation)
-•	Python snippet
+* Module id
+* Module name
+* Module comment (comment about the implementation)
+* Python snippet
+
 ### “SNIPPET”
 It is a predefined Python snippet that allow to be used for Module. It has the same structure as Module.
-•	Snippet id
-•	Snippet name
-•	Snippet description (explain how to use the snippet)
-•	Python snippet
+* Snippet id
+* Snippet name
+* Snippet description (explain how to use the snippet)
+* Python snippet
+
 ### “REPORT”
 A report is the result generated in the teardown phase of Python script. It is also a service called at each teardown.
 It contains:
-•	Scenario id comes from Scenario object
-•	Browser name comes from Scenario object
-•	Webdriver url comes from Scenario object
-•	List of screenshots for each step comes from Scenario object. Maybe 
-•	Failed screenshot comes from Scenario object
-•	Execution date
-•	Logs comes from Scenario object
+* Scenario id comes from Scenario object
+* Browser name comes from Scenario object
+* Webdriver url comes from Scenario object
+* List of screenshots for each step comes from Scenario object. Maybe 
+* Failed screenshot comes from Scenario object
+* Execution date
+* Logs comes from Scenario object
 
