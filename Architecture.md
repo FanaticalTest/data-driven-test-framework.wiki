@@ -63,14 +63,10 @@ This object is linked to the feature file. It contains:
 * Defined tags (ie: “@id=100.1”, “@browser=firefox”, “@webdriver-url=…”). 
 * Title (ie:” User is logging with a wrong password”)
 * 0 to N Steps object (Given, When, Then, And)
-* Take screenshot at each step (Boolean), default: false and it will be used in the test setup
-* Take screenshot when it fails (Boolean), default: true and it will be used in the test teardown
 * Remote webdriver url based on the tag “@webdriver-url” and it will be used in the test setup
 * Browser name based on “@browser=” and it will be used in the test setup
 * Test id based on “@id=” and it will be used in the test teardown
 * Step screenshot url and it will be used in the test setup. This is a project constant. The names of the screenshots should have a unique but easy to link to a scenario run.
-* Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
-* Log generated for the scenario and it will be used in the test teardown.
 * `(!)`  For the first version let’s ignore “Example” that will handle test data.
 * `(!)`  For the first version let’s ignore custom tags.
 
@@ -78,21 +74,38 @@ From scenario, we will generate a Python file that will contain the test scripti
 Each Python file will be a test class containing:
 * “setup” function will handle the actions before the test. => Specific object?
 * “teardown” function will handle the action after the end of the test. In this section a report is sent back to the report service (ref to report object). => Specific object?
-* “scenario” function will handle the modules for the test. (ie:” test_search_in_python_org” based on the figure above). It will always start with the instruction “driver = self.driver”
+* “scenario” function will handle the modules for the test. (ie:” `test_search_in_python_org` based on the figure above). It will always start with the instruction `driver = self.driver`
 Also, a “main” function required for the Python file.
 And a “dependencies” part required for the Python file. The list of dependencies are managed in a config file.
 
 ### "SETUP"
-This object will generate the initial phase of the test exemple:
+This object will generate the initial phase of the test. Example:
 ```
- def setUp(self):
+    def setUp(self):
         self.driver = webdriver.Remote(
             command_executor='http://localhost:4444/wd/hub',
             desired_capabilities={'browserName': 'firefox',
                          'version': '3',
                         'javascriptEnabled': True})
 ```
+It contains:
+* Remote url for `command_executor`
+* Browser name
+* System version
+* Is Javascript enabled (Boolean). By default = to True
 
+### "TEARDOWN"
+This object will generate the final phase of the test. Example:
+```
+    def tearDown(self):
+        self.driver.close()
+```
+It contains:
+* Take screenshot at each step (Boolean), default: false
+* Take screenshot when it fails (Boolean), default: true
+* Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
+* Log generated for the scenario and it will be used in the test teardown.
+* Always close the driver `self.driver.close()`
 
 ### “STEP”
 This object is linked to the feature file. It contains:
