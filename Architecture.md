@@ -43,12 +43,12 @@ And a “dependencies” part required for the Python file. The list of dependen
 
 ### "SETUP"
 This object will generate the initial phase of the test exemple:
-` def setUp(self):
+``` def setUp(self):
         self.driver = webdriver.Remote(
             command_executor='http://localhost:4444/wd/hub',
             desired_capabilities={'browserName': 'firefox',
                          'version': '3',
-                        'javascriptEnabled': True})`
+                        'javascriptEnabled': True})```
 
 
 ### “STEP”
