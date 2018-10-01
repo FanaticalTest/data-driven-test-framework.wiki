@@ -73,6 +73,13 @@ This object is linked to the feature file. It contains:
 * Step screenshot url and it will be used in the test setup. This is a project constant. The names of the screenshots should have a unique but easy to link to a scenario run.
 * `(!)`  For the first version let’s ignore “Example” that will handle test data.
 * `(!)`  For the first version let’s ignore custom tags.
+```
+   @id=100.1 @browser=firefox @custom-tag=tag   
+   Scenario: User is logging with a wrong password
+    Given the user is on the home page
+    When the user enters his username "username" and his password "wrong-password"
+    Then the user sees the the error message "Wrong username or password"
+```
 
 From scenario, we will generate a Python file that will contain the test scripting, based on Steps and Modules objects (see below).
 Each Python file will be a test class containing:
