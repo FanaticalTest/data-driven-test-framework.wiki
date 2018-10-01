@@ -88,6 +88,29 @@ Each Python file will be a test class containing:
 * “scenario” function will handle the modules for the test. (ie:” `test_search_in_python_org` based on the figure above). It will always start with the instruction `driver = self.driver`
 Also, a “main” function required for the Python file.
 And a “dependencies” part required for the Python file. The list of dependencies are managed in a config file.
+```
+class PythonOrgSearch(unittest.TestCase):
+
+    def setUp(self):
+        self.driver = webdriver.Remote(
+            command_executor='http://localhost:4444/wd/hub',
+            desired_capabilities={'browserName': 'firefox',
+                         'version': '3',
+                        'javascriptEnabled': True})
+
+    def test_search_in_python_org(self):
+        driver = self.driver
+        driver.get("http://www.python.org")
+        self.assertIn("Python", driver.title)
+        elem = driver.find_element_by_name("q")
+        elem.send_keys("pycon")
+        elem.send_keys(Keys.RETURN)
+        assert "No results found." not in driver.page_source
+
+
+    def tearDown(self):
+        self.driver.close()
+```
 
 ### "SETUP"
 This object will generate the initial phase of the test. Example:
