@@ -57,7 +57,11 @@ This object is linked to the feature file. It contains:
 * Description (ie:” This is a description of the feature file”)
 * 0 to N Scenarios object
 * `(!)` Tags (“@id=100.1”, “@browser=firefox”) will be under Scenario object.
+```
+Feature: User login
 
+   This is a description of the feature file
+```
 ### “SCENARIO”
 This object is linked to the feature file. It contains:
 * Defined tags (ie: “@id=100.1”, “@browser=firefox”, “@webdriver-url=…”). 
