@@ -4,10 +4,10 @@ This project is putting in place a test factory that will allow to drive test ba
 For the first version we will focus on tests using Selenium. 
 
 ### GHERKINS
-For the sake of this architecture document here is an example of Gherkins file:
+For the sake of this architecture document here is an example of [Gherkins file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/demo.feature).
  
 ### PYTHON SCRIPTING
-This framework written in Java will be able to generate Python file with Python instructions to run test. 
+This framework written in Java will be able to generate [Python file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/python_org_search.py) with Python instructions to run test. 
 Figure 2 : Example of Python file generation
 ## THE OBJECTS
 ### “FEATURE”
