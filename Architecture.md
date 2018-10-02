@@ -144,7 +144,7 @@ It contains:
 This object is linked to the feature file. It contains:
 * One of these keywords at the beginning of the phrase (Given, When, Then, And)
 * One string phrase.
-* O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “). In this example the quotes are also highlighted in yellow for the sake of the description.
+* O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “).
 ```
     Given the user is on the home page
     When the user enters his username "username" and his password "wrong-password"
