@@ -155,29 +155,10 @@ When an `Example` (like a datasheet for the Gherkins file) will be implemented l
 
 
 #### Gherkins Keyword enum
-```
-public enum GherkinsKeyword{
-    GIVEN, WHEN, THEN, AND
-}
-```
+[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/GherkinsKeyword.java)
 
 #### Step class
-```
-public class Step{
-
-	private Integer id;
-	private GherkinsKeyword gherkinsKeyword;
-	private String phrase;
-
-	public Step (Integer id, GherkinsKeyword gherkinsKeyword, String phrase){
-        	this.id = id;
-        	this.gherkinsKeyword = gherkinsKeyword;
-        	this.phrase = phrase;
-    	}
-
-	//Get & Set
-}
-```
+[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Step.java)
 
 ####
 
