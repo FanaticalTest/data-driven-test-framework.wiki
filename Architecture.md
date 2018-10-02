@@ -208,8 +208,8 @@ public class Module {
 }
 ```
 
-### "MODULEPARAMETER"
-A snippet could require paramter like:
+### "MODULE PARAMETERs"
+A snippet could require paramters like:
 ```
         elem = driver.find_element_by_name("%%q%%")
         elem.send_keys("%%pycon%%")
