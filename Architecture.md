@@ -151,6 +151,15 @@ This object is linked to the feature file. It contains:
     Then the user does not see the error message "No results found."
 ```
 
+#### Gherkins Keyword enum
+```
+public enum GherkinsKeyword{
+    GIVEN, WHEN, THEN, AND
+}
+```
+
+####
+
 ### “MODULE”
 Usually from a Gherkins file, each step needs an implementation of test actions. The QA usually writes the feature file, the developer implements the feature file by scripting the test on each step. This object will handle the step implementation of a test. A module represents actions scripted to achieve the step. In a step we could have 0 to N modules. 
 A module contains:
