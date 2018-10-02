@@ -219,24 +219,61 @@ public class Module {
         this.id = id;
         this.name = name;
         this.snippet = snippet;
-	this.moduleParameter = moduleParameter;
+        this.moduleParameter = moduleParameter;
     }
 
-    //Get & Set
+    public Integer getId() {
+        return id;
+    }
 
-    private String snippetParametrized(){
-	if (moduleParameter.length() > 0) {
-		for (ModuleParameter mp : moduleParameter) {
-            		snippet = snippet.replace("%%" + mp.name + "%%", mp.value);
-        	}
-	}
-	
-	return snippet;
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public String getSnippet() {
+        return snippet;
+    }
+
+    public void setSnippet(String snippet) {
+        this.snippet = snippet;
+    }
+
+    public ModuleParameter[] getModuleParameter() {
+        return moduleParameter;
+    }
+
+    public void setModuleParameter(ModuleParameter[] moduleParameter) {
+        this.moduleParameter = moduleParameter;
+    }
+
+    public String snippetParametrized(String snippet, ModuleParameter[] moduleParameter ){
+        if (moduleParameter.length > 0) {
+            for (ModuleParameter mp : moduleParameter) {
+                snippet = snippet.replace("%%" + mp.getName() + "%%", mp.getValue());
+            }
+        }
+        return snippet;
     }
 
     @Override
     public String toString() {
-        return snippetParametrized();
+        return snippet;
     }
 }
 ```
@@ -258,20 +295,42 @@ The parameter in the snippet will be identified before and after by "%%".
 So the class should look like :
 ```
 public class ModuleParameter {
-	
-	private Integer id; 
-	private String name; 
-	private String value;
 
-	public ModuleParameter () {} 	
+    private Integer id;
+    private String name;
+    private String value;
 
-	public ModuleParameter (Integer id, String name, String value) { 
-		this.id = id; 
-		this.name = name; 
-		this.value = value; 
-	} 
+    public ModuleParameter () {}
 
-	//Get & Set
+    public ModuleParameter (Integer id, String name, String value) {
+        this.id = id;
+        this.name = name;
+        this.value = value;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
 }
 ```
 
