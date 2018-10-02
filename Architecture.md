@@ -158,6 +158,24 @@ public enum GherkinsKeyword{
 }
 ```
 
+#### Step class
+```
+public class Step{
+
+	private Integer id;
+	private GherkinsKeyword gherkinsKeyword;
+	private String phrase;
+
+	public Step (Integer id, GherkinsKeyword gherkinsKeyword, String phrase){
+        	this.id = id;
+        	this.gherkinsKeyword = gherkinsKeyword;
+        	this.phrase = phrase;
+    	}
+
+	//Get & Set
+}
+```
+
 ####
 
 ### “MODULE”
