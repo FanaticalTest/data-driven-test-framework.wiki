@@ -165,6 +165,49 @@ A module contains:
 ```
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
 
+#### New implementation
+ModuleParameter required to be implemented in Module object. A new method also need to be implement to replace the paramter with the value. And the toString method need to reflect the new feature.
+```
+public class Module {
+
+    private Integer id;
+    private String name;
+    private String comment;
+    private String snippet;
+    private ModuleParameter[] moduleParameter ;
+
+    public Module(Integer id, String name, String snippet) {
+        this.id = id;
+        this.name = name;
+        this.snippet = snippet;
+    }
+
+    public Module(Integer id, String name, String snippet, ModuleParameter[] moduleParameter) {
+        this.id = id;
+        this.name = name;
+        this.snippet = snippet;
+	this.moduleParameter = moduleParameter;
+    }
+
+    //Get & Set
+
+    private String snippetParametrized(){
+	if (moduleParameter.length() > 0) {
+		for (ModuleParameter mp : moduleParameter) {
+            		snippet = snippet.replace("%%" + mp.name + "%%", mp.value);
+        	}
+	}
+	
+	return snippet;
+    }
+
+    @Override
+    public String toString() {
+        return snippetParametrized();
+    }
+}
+```
+
 ### "MODULEPARAMETER"
 A snippet could require paramter like:
 ```
