@@ -208,7 +208,7 @@ public class Module {
 }
 ```
 
-### "MODULE PARAMETERs"
+### "MODULE PARAMETERS"
 A snippet could require paramters like:
 ```
         elem = driver.find_element_by_name("%%q%%")
