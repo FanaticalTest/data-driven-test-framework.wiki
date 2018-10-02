@@ -187,6 +187,9 @@ A module contains:
 * Module name
 * Module comment (comment about the implementation)
 * Python snippet
+
+#### Snippet exemple
+This example is the implementation for `When the user enters the keyword "pycon"`:
 ```
         elem = driver.find_element_by_name("q")
         elem.send_keys("pycon")
