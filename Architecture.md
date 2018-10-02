@@ -242,6 +242,11 @@ public class Module {
 ```
 
 ### "MODULE PARAMETERS"
+The snippet object contains:
+* Module parameter id
+* Name of the parameter
+* Value of the paramter
+
 A snippet could require parameters like:
 ```
         %%var%% = driver.find_element_by_name("%%id_element%%")
