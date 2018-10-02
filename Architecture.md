@@ -165,6 +165,35 @@ A module contains:
 ```
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
 
+### "MODULEPARAMETER"
+A snippet could require paramter like:
+```
+        elem = driver.find_element_by_name("%%q%%")
+        elem.send_keys("%%pycon%%")
+        elem.send_keys(Keys.RETURN)
+```
+The parameter in the snippet will be identified before and after by "%%".
+
+So the object should look like :
+```
+public class ModuleParameter {
+	
+	private Integer id; 
+	private String name; 
+	private String value;
+
+	public ModuleParameter () {} 	
+
+	public ModuleParameter (Integer id, String name, String value) { 
+		this.id = id; 
+		this.name = name; 
+		this.value = value; 
+	} 
+
+	//Get & Set
+}
+```
+
 ### “SNIPPET”
 It is a predefined Python snippet that allow to be used for Module. It has the same structure as Module.
 * Snippet id
