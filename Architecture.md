@@ -145,11 +145,13 @@ This object is linked to the feature file. It contains:
 * One of these keywords at the beginning of the phrase (Given, When, Then, And)
 * One string phrase.
 * O to N parameters in the phrase between quotes (ie=”When the user enters his username "username" and his password "wrong-password" “).
+#### 3 sample steps
 ```
     Given the user is on the home page
     When the user enters the keyword "pycon"
     Then the user does not see the error message "No results found."
 ```
+
 
 #### Gherkins Keyword enum
 ```
