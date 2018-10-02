@@ -188,6 +188,7 @@ A module contains:
 * Module name
 * Module comment (comment about the implementation)
 * Python snippet
+* List of Module Parameters if parameters are required in the snippet (see more in ModuleParameters Object section)
 
 #### Snippet exemple
 This example is the implementation for `When the user enters the keyword "pycon"`:
@@ -198,91 +199,11 @@ This example is the implementation for `When the user enters the keyword "pycon"
 ```
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
 
-#### New implementation
-ModuleParameter required to be implemented in Module object. A new method also need to be implement to replace the paramter with the value. And the toString method need to reflect the new feature.
-```
-public class Module {
-
-    private Integer id;
-    private String name;
-    private String comment;
-    private String snippet;
-    private ModuleParameter[] moduleParameter ;
-
-    public Module(Integer id, String name, String snippet) {
-        this.id = id;
-        this.name = name;
-        this.snippet = snippet;
-    }
-
-    public Module(Integer id, String name, String snippet, ModuleParameter[] moduleParameter) {
-        this.id = id;
-        this.name = name;
-        this.snippet = snippet;
-        this.moduleParameter = moduleParameter;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getComment() {
-        return comment;
-    }
-
-    public void setComment(String comment) {
-        this.comment = comment;
-    }
-
-    public String getSnippet() {
-        return snippet;
-    }
-
-    public void setSnippet(String snippet) {
-        this.snippet = snippet;
-    }
-
-    public ModuleParameter[] getModuleParameter() {
-        return moduleParameter;
-    }
-
-    public void setModuleParameter(ModuleParameter[] moduleParameter) {
-        this.moduleParameter = moduleParameter;
-    }
-
-    public String snippetParametrized(String snippet, ModuleParameter[] moduleParameter ){
-        if (moduleParameter.length > 0) {
-            for (ModuleParameter mp : moduleParameter) {
-                snippet = snippet.replace("%%" + mp.getName() + "%%", mp.getValue());
-            }
-        }
-        return snippet;
-    }
-
-    @Override
-    public String toString() {
-        return snippet;
-    }
-}
-```
-
 ### "MODULE PARAMETERS"
 The snippet object contains:
 * Module parameter id
 * Name of the parameter
-* Value of the paramter
+* Value of the parameter
 
 A snippet could require parameters like:
 ```
@@ -292,47 +213,7 @@ A snippet could require parameters like:
 ```
 The parameter in the snippet will be identified before and after by "%%".
 
-So the class should look like :
-```
-public class ModuleParameter {
-
-    private Integer id;
-    private String name;
-    private String value;
-
-    public ModuleParameter () {}
-
-    public ModuleParameter (Integer id, String name, String value) {
-        this.id = id;
-        this.name = name;
-        this.value = value;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getValue() {
-        return value;
-    }
-
-    public void setValue(String value) {
-        this.value = value;
-    }
-}
-```
+[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/ModuleParameters.java)
 
 ### “SNIPPET”
 It is a predefined Python snippet that allow to be used for Module. It has the same structure as Module.
