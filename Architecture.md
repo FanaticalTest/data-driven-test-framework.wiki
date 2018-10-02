@@ -209,11 +209,11 @@ public class Module {
 ```
 
 ### "MODULE PARAMETERS"
-A snippet could require paramters like:
+A snippet could require parameters like:
 ```
-        elem = driver.find_element_by_name("%%q%%")
-        elem.send_keys("%%pycon%%")
-        elem.send_keys(Keys.RETURN)
+        %%var%% = driver.find_element_by_name("%%id_element%%")
+        %%var%%.send_keys("%%search_value%%")
+        %%var%%.send_keys(Keys.RETURN)
 ```
 The parameter in the snippet will be identified before and after by "%%".
 
