@@ -182,6 +182,9 @@ public class Step{
 ####
 
 ### “MODULE”
+
+[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
+
 Usually from a Gherkins file, each step needs an implementation of test actions. The QA usually writes the feature file, the developer implements the feature file by scripting the test on each step. This object will handle the step implementation of a test. A module represents actions scripted to achieve the step. In a step we could have 0 to N modules. 
 A module contains:
 * Module id
@@ -190,16 +193,18 @@ A module contains:
 * Python snippet
 * List of Module Parameters if parameters are required in the snippet (see more in ModuleParameters Object section)
 
-#### Snippet exemple
+#### Snippet example
 This example is the implementation for `When the user enters the keyword "pycon"`:
 ```
         elem = driver.find_element_by_name("q")
         elem.send_keys("pycon")
         elem.send_keys(Keys.RETURN)
 ```
-[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
 
 ### "MODULE PARAMETERS"
+
+[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/ModuleParameters.java)
+
 The snippet object contains:
 * Module parameter id
 * Name of the parameter
@@ -212,8 +217,6 @@ A snippet could require parameters like:
         %%var%%.send_keys(Keys.RETURN)
 ```
 The parameter in the snippet will be identified before and after by "%%".
-
-[Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/ModuleParameters.java)
 
 ### “SNIPPET”
 It is a predefined Python snippet that allow to be used for Module. It has the same structure as Module.
