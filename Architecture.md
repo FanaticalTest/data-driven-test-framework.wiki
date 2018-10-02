@@ -74,10 +74,10 @@ This object is linked to the feature file. It contains:
 * `(!)`  For the first version let’s ignore custom tags.
 ```
    @id=100.1 @browser=firefox @custom-tag=tag   
-   Scenario: User is logging with a wrong password
+   Scenario: User is searching from the home page
     Given the user is on the home page
-    When the user enters his username "username" and his password "wrong-password"
-    Then the user sees the the error message "Wrong username or password"
+    When the user enters the keyword "pycon"
+    Then the user does not see the error message "No results found."
 ```
 
 From scenario, we will generate a Python file that will contain the test scripting, based on Steps and Modules objects (see below).
