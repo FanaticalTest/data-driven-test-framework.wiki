@@ -57,7 +57,7 @@ This object is linked to the feature file. It contains:
 * Description (ie:” This is a description of the feature file”)
 * 0 to N Scenarios object
 ```
-Feature: User login
+Feature: User searches for article 
 
    This is a description of the feature file
 ```
