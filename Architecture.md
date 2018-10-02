@@ -217,7 +217,7 @@ A snippet could require paramters like:
 ```
 The parameter in the snippet will be identified before and after by "%%".
 
-So the object should look like :
+So the class should look like :
 ```
 public class ModuleParameter {
 	
