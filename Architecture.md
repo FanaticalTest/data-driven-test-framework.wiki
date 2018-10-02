@@ -6,15 +6,15 @@ For the first version we will focus on tests using Selenium. Then we could add A
 ### GHERKINS
 For the sake of this architecture document here is an example of [Gherkins file](https://github.com/FanaticalTest/ft-python-scripts/blob/master/demo.feature).
 ```
-Feature: User login
+Feature: User searches for article 
 
    This is a description of the feature file
 
    @id=100.1 @browser=firefox @custom-tag=tag   
-   Scenario: User is logging with a wrong password
+   Scenario: User is searching from the home page
     Given the user is on the home page
-    When the user enters his username "username" and his password "wrong-password"
-    Then the user sees the the error message "Wrong username or password"
+    When the user enters the keyword "pycon"
+    Then the user does not see the error message "No results found."
 ```
  
 ### PYTHON SCRIPTING
