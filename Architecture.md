@@ -144,7 +144,8 @@ It contains:
 This object is linked to the feature file. It contains:
 * One of these keywords at the beginning of the phrase (Given, When, Then, And)
 * One string phrase.
-* O to N parameters in the phrase between quotes (ie=`When the user enters the keyword "pycon"`).
+* O to N parameters in the phrase between quotes (ie=`When the user enters the keyword "pycon"`). No specific action is required to implement it. When one or several parameters are present, it will help to identify the data for the Module. 
+When an `Example` (like a datasheet for the Gherkins file) will be implemented later, the `Example` will be handled as a step containing data for the other steps, in other word it will instantiate an array in Python usable for the other modules.
 #### 3 sample steps
 ```
     Given the user is on the home page
