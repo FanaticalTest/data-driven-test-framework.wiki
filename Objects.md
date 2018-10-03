@@ -160,7 +160,8 @@ When an `Example` (like a datasheet for the Gherkins file) will be implemented l
 #### Step class
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Step.java)
 
-####
+#### New implementation
+* Each step could have 0 to N Module linked to one Step
 
 ### “MODULE”
 
@@ -181,6 +182,9 @@ This example is the implementation for `When the user enters the keyword "pycon"
         elem.send_keys("pycon")
         elem.send_keys(Keys.RETURN)
 ```
+
+#### New implementation
+* Module order to allow to order the module sequence between them. When several module are linked to a Step, a TearDown, a Setup or anything else and order need to be assigned to have the right sequence of snippet.
 
 ### "MODULE PARAMETERS"
 
