@@ -122,10 +122,10 @@ This object will generate the initial phase of the test. Example:
                         'javascriptEnabled': True})
 ```
 It contains:
-* Remote url for `command_executor`
-* Browser name
-* System version
-* Is Javascript enabled (Boolean). By default = to True
+* Setup Id
+* Setup name
+* Setup description
+* List of modules that build the Setup
 
 ### "TEARDOWN"
 This object will generate the final phase of the test. Example:
@@ -134,11 +134,10 @@ This object will generate the final phase of the test. Example:
         self.driver.close()
 ```
 It contains:
-* Take screenshot at each step (Boolean), default: false
-* Take screenshot when it fails (Boolean), default: true
-* Fail screenshot url and it will be used in the test teardown. This is a project constant. The name is unique.
-* Log generated for the scenario and it will be used in the test teardown.
-* Always close the driver `self.driver.close()`
+* TearDown Id
+* TearDown name
+* TearDown description
+* List of modules that build the TearDown
 
 ### “STEP”
 This object is linked to the feature file. It contains:
