@@ -145,6 +145,7 @@ This object is linked to the feature file. It contains:
 * One string phrase.
 * O to N parameters in the phrase between quotes (ie=`When the user enters the keyword "pycon"`). No specific action is required to implement it. When one or several parameters are present, it will help to identify the data for the Module. 
 * Each step could have 0 to N Module linked to one Step
+
 When an `Example` (like a datasheet for the Gherkins file) will be implemented later, the `Example` will be handled as a step containing data for the other steps, in other word it will instantiate an array in Python usable for the other modules.
 #### 3 sample steps
 ```
