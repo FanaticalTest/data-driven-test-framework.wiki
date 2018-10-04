@@ -144,6 +144,7 @@ This object is linked to the feature file. It contains:
 * One of these keywords at the beginning of the phrase (Given, When, Then, And)
 * One string phrase.
 * O to N parameters in the phrase between quotes (ie=`When the user enters the keyword "pycon"`). No specific action is required to implement it. When one or several parameters are present, it will help to identify the data for the Module. 
+* Each step could have 0 to N Module linked to one Step
 When an `Example` (like a datasheet for the Gherkins file) will be implemented later, the `Example` will be handled as a step containing data for the other steps, in other word it will instantiate an array in Python usable for the other modules.
 #### 3 sample steps
 ```
@@ -159,9 +160,6 @@ When an `Example` (like a datasheet for the Gherkins file) will be implemented l
 #### Step class
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Step.java)
 
-#### New implementation
-* Each step could have 0 to N Module linked to one Step
-
 ### “MODULE”
 
 [Implemented](https://github.com/FanaticalTest/data-driven-test-framework/blob/master/src/main/java/com/fanaticaltest/datadriventest/models/Module.java)
@@ -173,6 +171,7 @@ A module contains:
 * Module comment (comment about the implementation)
 * Python snippet
 * List of Module Parameters if parameters are required in the snippet (see more in ModuleParameters Object section)
+* Module order to allow to order the module sequence between them. When several module are linked to a Step, a TearDown, a Setup or anything else and order need to be assigned to have the right sequence of snippet.
 
 #### Snippet example
 This example is the implementation for `When the user enters the keyword "pycon"`:
@@ -181,9 +180,6 @@ This example is the implementation for `When the user enters the keyword "pycon"
         elem.send_keys("pycon")
         elem.send_keys(Keys.RETURN)
 ```
-
-#### New implementation
-* Module order to allow to order the module sequence between them. When several module are linked to a Step, a TearDown, a Setup or anything else and order need to be assigned to have the right sequence of snippet.
 
 ### "MODULE PARAMETERS"
 
